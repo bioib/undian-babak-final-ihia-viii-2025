@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IHIA 2025 — Undian Nomor Urut (Production)</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- canvas-confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Minimal meta for PWA -->
+    <link rel="manifest" href="manifest.webmanifest" id="manifest-link" />
+    <meta name="theme-color" content="#0f172a" />
+  </head>
+  <body
+    class="bg-base antialiased text-text flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 transition-colors"
+  >
+    <main class="w-full max-w-6xl mx-auto p-4 sm:p-6">
+      <!-- header -->
+      <header
+        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6"
+      ></header>
+
+      <!-- layout grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left big stage -->
+        <div
+          class="lg:col-span-2 bg-surface1 rounded-2xl p-4 sm:p-6 shadow-xl select-none relative"
+        >
+          <div class="flex flex-col items-center gap-4 w-2xl mx-auto relative">
+            <img
+              src="/assets/logo-ihia-viii.png"
+              alt="Logo IHIA"
+              class="h-16"
+              draggable="false"
+            />
+            <div class="absolute right-0">
+              <button
+                id="themeToggle"
+                class="px-3 py-2 border rounded-md text-sm shadow-sm w-full sm:w-auto"
+              >
+                Toggle Dark
+              </button>
+              <button
+                id="fsBtn"
+                class="px-3 py-2 bg-blue text-base rounded-md text-sm shadow w-full sm:w-auto"
+              >
+                Fullscreen
+              </button>
+            </div>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2"
+          >
+            <div>
+              <h2 class="sm:text-lg font-semibold">Layar Undian — IHIA 2025</h2>
+              <!-- <p class="text-xs sm:text-sm text-subtext0">
+                Tekan
+                <kbd
+                  class="font-mono bg-surface2 text-text rounded shadow px-1.5 py-0.5 border border-subtext2"
+                  >Space</kbd
+                >
+                untuk mulai/berhenti ·
+                <kbd
+                  class="font-mono bg-surface2 text-text rounded shadow px-1.5 py-0.5 border border-subtext2"
+                  >R</kbd
+                >
+                reset ·
+                <kbd
+                  class="font-mono bg-surface2 text-text rounded shadow px-1.5 py-0.5 border border-subtext2"
+                  >U</kbd
+                >
+                undo
+              </p> -->
+            </div>
+            <div class="text-right text-xs text-subtext0">
+              Status: <span id="statusLabel">Siap</span>
+            </div>
+          </div>
+
+          <!-- Display card -->
+          <div
+            class="bg-surface0 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center shadow-inner"
+          >
+            <div id="displayName" class="text-sm mb-3 text-center font-bold">
+              Tekan Mulai untuk mengacak
+            </div>
+            <div
+              id="display"
+              class="font-extrabold text-yellow text-xl sm:text-2xl md:text-4xl select-none text-center"
+            >
+              —
+            </div>
+
+            <div
+              id="displayMeta"
+              class="mt-4 flex flex-wrap justify-center items-center gap-3"
+            ></div>
+
+            <!-- small progress -->
+            <div
+              class="mt-4 w-full text-xs sm:text-sm text-subtext0 flex justify-between flex-wrap gap-2"
+            >
+              <div>
+                Pool tersisa: <span id="poolCount" class="font-medium">0</span>
+              </div>
+              <div id="timeLabel" class="font-medium">—</div>
+            </div>
+          </div>
+          <!-- Controls -->
+          <div
+            class="mt-6 flex flex-wrap gap-3 justify-center bottom-10 absolute w-full"
+          >
+            <button
+              id="startBtn"
+              class="px-4 sm:px-6 py-2 sm:py-3 rounded-xl bg-green text-sm sm:text-base font-semibold shadow-md focus:outline-none"
+            >
+              Mulai
+            </button>
+            <button
+              id="stopBtn"
+              class="px-4 sm:px-6 py-2 sm:py-3 rounded-xl bg-red text-sm sm:text-base font-semibold shadow-md disabled:opacity-50"
+              disabled
+            >
+              Stop
+            </button>
+            <button
+              id="undoBtn"
+              class="px-3 sm:px-4 py-2 rounded-xl border border-overlay2 text-sm"
+              title="Undo last pick (restore last picked to pool)"
+            >
+              Undo
+            </button>
+            <button
+              id="resetBtn"
+              class="px-3 sm:px-4 py-2 rounded-xl bg-yellow text-sm sm:text-base font-semibold"
+            >
+              Reset
+            </button>
+            <button
+              id="exportBtn"
+              class="px-3 sm:px-4 py-2 rounded-xl bg-blue text-sm sm:text-base"
+            >
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Right sidebar -->
+        <aside class="bg-surface1 rounded-2xl p-4 shadow-lg">
+          <div class="mb-4">
+            <h3 class="font-semibold sm:text-lg">Peserta</h3>
+            <p class="text-xs sm:text-sm">
+              Import via CSV (kolom: id,name,institution) atau tambahkan manual.
+            </p>
+          </div>
+
+          <!-- import area -->
+          <div class="mb-3 space-y-2">
+            <input
+              id="fileInput"
+              type="file"
+              accept=".csv,.json"
+              class="text-xs sm:text-sm w-full"
+            />
+            <textarea
+              id="pasteArea"
+              placeholder="Paste CSV: id,name,institution (baris per peserta)"
+              rows="3"
+              class="w-full p-2 border border-overlay2 rounded text-xs sm:text-sm placeholder:text-subtext1"
+            ></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button
+                id="importBtn"
+                class="flex-1 px-3 py-2 rounded text-base bg-blue text-xs sm:text-sm"
+              >
+                Import / Parse
+              </button>
+              <button
+                id="addSampleBtn"
+                class="px-3 py-2 rounded border border-overlay2 text-xs sm:text-sm"
+              >
+                Load Contoh
+              </button>
+            </div>
+          </div>
+
+          <!-- participant list -->
+          <div class="mb-3">
+            <div
+              id="participantsList"
+              class="max-h-64 overflow-auto space-y-2 text-xs sm:text-sm"
+            ></div>
+          </div>
+
+          <hr class="my-3 border-overlay0" />
+
+          <!-- history -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-semibold text-xs sm:text-sm">History Undian</h4>
+              <button
+                id="clearHistoryBtn"
+                class="text-xs text-red hover:underline"
+              >
+                Clear
+              </button>
+            </div>
+            <div
+              id="historyList"
+              class="max-h-48 overflow-auto space-y-2 text-xs sm:text-sm"
+            ></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Celebration sound -->
+    <audio id="celebrationSfx" preload="auto" crossorigin="anonymous">
+      <source
+        src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- load javascript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
