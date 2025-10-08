@@ -1,0 +1,356 @@
+[
+  {
+    "category": "ALKES",
+    "title": "Automatic Cardiac Decompression",
+    "innovator": "PC Bambang Suyatmoko",
+    "province": "Sumatera Selatan",
+    "city": "Ogan Komering Ulu Timur"
+  },
+  {
+    "category": "ALKES",
+    "title": "Detectme: Perangkat Portabel Pemantau Kesehatan Ibu dan Janin Secara Mandiri",
+    "innovator": "Team Detectme",
+    "province": "Jawa Barat",
+    "city": "Sumedang"
+  },
+  {
+    "category": "ALKES",
+    "title": "Fetoscopic Laser Photocoagulation (FLP) dalam Penanganan Twin-to-Twin Transfusion Syndrome (TTTS) di RSPAL dr. Ramelan",
+    "innovator": "RSPAL dr. Ramelan",
+    "province": "Jawa Timur",
+    "city": "Surabaya"
+  },
+  {
+    "category": "ALKES",
+    "title": "Glucocare-AI: Smart Glucose Monitoring Non-invasif Berbasis Photoplethysmography",
+    "innovator": "PT. Carepedia Inovasi Kesehatan",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Selatan"
+  },
+  {
+    "category": "ALKES",
+    "title": "High Flow Nasal Cannula (HFNC) Aircov-19 sebagai Terapi Oksigen Aliran Tinggi pada Gangguan Pernapasan",
+    "innovator": "Politeknik Kesehatan Kemenkes Jakarta II",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Selatan"
+  },
+  {
+    "category": "ALKES",
+    "title": "Kamera Near Infrared (NIR) Modifikasi untuk Pencitraan Fluoresens",
+    "innovator": "Fakultas Kedokteran Universitas Indonesia (FKUI)",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Pusat"
+  },
+  {
+    "category": "ALKES",
+    "title": "Optilab Nvecam Kamera Pemeriksaan Serviks",
+    "innovator": "Poltekkes Kemenkes Yogyakarta",
+    "province": "DI Yogyakarta",
+    "city": "Yogyakarta"
+  },
+  {
+    "category": "ALKES",
+    "title": "Penekan Luka Kanulasi Pasca Kateterisasi Jantung (PELUKAN PASKATE)",
+    "innovator": "RSUP Dr. Kariadi",
+    "province": "Jawa Tengah",
+    "city": "Semarang"
+  },
+  {
+    "category": "ALKES",
+    "title": "Robot Fisioterapi Engkel Picobot",
+    "innovator": "Universitas Telkom Surabaya",
+    "province": "Jawa Timur",
+    "city": "Surabaya"
+  },
+  {
+    "category": "ALKES",
+    "title": "Virtual Neuro Engineering and Restoration: Inovasi Terapi Neurorestorasi Berbasis Virtual Reality Pertama di Indonesia untuk Perbaikan Kemampuan Gerak Pasien Stroke",
+    "innovator": "Tim Vinera",
+    "province": "Jawa Barat",
+    "city": "Cirebon"
+  },
+
+  {
+    "category": "GERMAS",
+    "title": "Gercep Habis (Gerakan Percepatan Keberhasilan Pengobatan Tuberkulosis)",
+    "innovator": "Dinas Kesehatan city Bogor",
+    "province": "Jawa Barat",
+    "city": "Bogor"
+  },
+  {
+    "category": "GERMAS",
+    "title": "Inovasi SENTRA TEMU DAN UNGKAP HARAPAN (SENTUH)",
+    "innovator": "Puskesmas Kebayoran Lama",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Selatan"
+  },
+  {
+    "category": "GERMAS",
+    "title": "Juleha (Jumpa Lansia Sehat)",
+    "innovator": "UPTD Puskesmas Taliwang II Dinas Kesehatan Kabupaten Sumbawa Barat",
+    "province": "Nusa Tenggara Barat",
+    "city": "Sumbawa Barat"
+  },
+  {
+    "category": "GERMAS",
+    "title": "Kejarsidia (Kenali Gejala Hipertensi dan Diabetes Sejak Dini)",
+    "innovator": "Puskesmas Mekarsari",
+    "province": "Kalimantan Timur",
+    "city": "Balikpapan"
+  },
+  {
+    "category": "GERMAS",
+    "title": "Lapis Legit (Pelayanan Hipertensi Lengkap Terintegrasi)",
+    "innovator": "Puskesmas Tebet Dinas Kesehatan DKI Jakarta",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Pusat"
+  },
+  {
+    "category": "GERMAS",
+    "title": "Optimalisasi Pencegahan dan Pengendalian Penyakit Tuberkulosis Berbasis Komunitas di Wilayah Kecamatan Penjaringan dengan Inovasi TB BENDER (Temukan, Basmi, Berantas, dan Kendalikan Tuberculosis)",
+    "innovator": "Puskesmas Penjaringan",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Utara"
+  },
+  {
+    "category": "GERMAS",
+    "title": "Pandawa (Pencegahan Anemia pada Wanita Usia Subur)",
+    "innovator": "GKM Pandawa - Puskesmas Grogol",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Barat"
+  },
+  {
+    "category": "GERMAS",
+    "title": "Penguatan Germas Melalui Kebijakan Kawasan Tanpa Rokok dan Kampung KTR di city Depok",
+    "innovator": "Dinas Kesehatan city Depok",
+    "province": "Jawa Barat",
+    "city": "Depok"
+  },
+  {
+    "category": "GERMAS",
+    "title": "Skuad Sehat (Strategi Kolaborasi Edukasi dan Demonstrasi menuju Masyarakat Sehat)",
+    "innovator": "UPT Puskesmas city Kabupaten Bantaeng",
+    "province": "Sulawesi Selatan",
+    "city": "Bantaeng"
+  },
+  {
+    "category": "GERMAS",
+    "title": "Super ILP (Sistem Utilisasi Pencatatan & Pelaporan ILP)",
+    "innovator": "Puskesmas Kebayoran Baru",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Selatan"
+  },
+
+  {
+    "category": "MPK",
+    "title": "ALARMED (Aplikasi Lacak Rutinitas Minum Obat dan Edukasi Digital)",
+    "innovator": "Puskesmas Karang Jati",
+    "province": "Kalimantan Timur",
+    "city": "Balikpapan"
+  },
+  {
+    "category": "MPK",
+    "title": "Dua Sejoli (Dukungan ANC dengan Semoc App Join Linsek)",
+    "innovator": "Dinas Kesehatan UPDT Puskesmas Rowosari",
+    "province": "Jawa Tengah",
+    "city": "Pemalang"
+  },
+  {
+    "category": "MPK",
+    "title": "MAHARESTU (Mataram Harum Rendah Stunting)",
+    "innovator": "RSUD city Mataram",
+    "province": "Nusa Tenggara Barat",
+    "city": "Mataram"
+  },
+  {
+    "category": "MPK",
+    "title": "Mie Kriteng Amino (Mini Website Skrining Tumbuh Kembang Amino Hospital)",
+    "innovator": "RSJD dr. Amino Gondohutomo",
+    "province": "Jawa Tengah",
+    "city": "Semarang"
+  },
+  {
+    "category": "MPK",
+    "title": "Mulai Beraksi untuk Anak Disabilitas (MUSIKALITAS): Solusi Pelayanan Kesehatan Anak Disabilitas yang Lebih Cepat dan Mudah Dijangkau",
+    "innovator": "Puskesmas Cilandak",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Selatan"
+  },
+  {
+    "category": "MPK",
+    "title": "Peningkatan Mutu Pelayanan Kepada Pasien Medical Check Up di Siloam Hospitals Mataram Melalui Inovasi Aplikasi Tracking Medical Check Up (TRAMECU)",
+    "innovator": "Siloam Hospitals Mataram",
+    "province": "Nusa Tenggara Barat",
+    "city": "Mataram"
+  },
+  {
+    "category": "MPK",
+    "title": "Percepatan Pelayanan Instalasi Gawat Darurat RSUD Dr. Soetomo Melalui Pengembangan Kewaspadaan Kolektif Turn Around Time Antar Titik Pelayanan [TaTaTaP]",
+    "innovator": "RSUD Dr. Soetomo",
+    "province": "Jawa Timur",
+    "city": "Surabaya"
+  },
+  {
+    "category": "MPK",
+    "title": "Ramelan Accreta Management Center (RAM-C): Pusat Rujukan Terpadu Guna Menurunkan Angka Mortalitas dan Morbiditas Maternal",
+    "innovator": "RSPAL dr. Ramelan",
+    "province": "Jawa Timur",
+    "city": "Surabaya"
+  },
+  {
+    "category": "MPK",
+    "title": "SIDETAK (Sistem Aplikasi Deteksi Awal Kegawatdaruratan Anak): Langkah Praktis Deteksi Dini dan Kawal Kondisi Kritis Anak",
+    "innovator": "RSUP Dr. Kariadi",
+    "province": "Jawa Tengah",
+    "city": "Semarang"
+  },
+  {
+    "category": "MPK",
+    "title": "Simona Cantik (Sistem Monitoring dan Pencatatan Penggantian Alat Secara Periodik)",
+    "innovator": "RS K.R.M.T Wongsonegoro",
+    "province": "Jawa Tengah",
+    "city": "Semarang"
+  },
+
+  {
+    "category": "SPGDT",
+    "title": "Aplikasi Sumsel Tanggap 119 Dinas Kesehatan province Sumatera Selatan",
+    "innovator": "Dinas Kesehatan province Sumatera Selatan",
+    "province": "Sumatra Selatan",
+    "city": "Palembang"
+  },
+  {
+    "category": "SPGDT",
+    "title": "Badung Emergency Service and Treatment (BEST)",
+    "innovator": "Dinas Kesehatan Kabupaten Badung",
+    "province": "Bali",
+    "city": "Badung"
+  },
+  {
+    "category": "SPGDT",
+    "title": "Inovasi Permadani Ver 2.0 (Pertolongan Pertama pada Kegawatdaruratan Sehari-hari)",
+    "innovator": "Puskesmas Kebayoran Lama",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Selatan"
+  },
+  {
+    "category": "SPGDT",
+    "title": "Optimalisasi Penanggulangan Tanggap Darurat Potensi dan/atau Krisis Kesehatan di province DKI Jakarta",
+    "innovator": "PK3D Dinas Kesehatan Jakarta",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Pusat"
+  },
+  {
+    "category": "SPGDT",
+    "title": "Pentamarto (Penyediaan AED di Area Publik dan Pelatihan Bantuan Hidup Dasar/BHD bagi Masyarakat Ngayogyakarta)",
+    "innovator": "Dinas Kesehatan city Yogyakarta",
+    "province": "DI Yogyakarta",
+    "city": "Yogyakarta"
+  },
+  {
+    "category": "SPGDT",
+    "title": "Peran Pusat Informasi Rujukan Neonatal (PIRNA) dan Ambulans Neonatal Emergency Transport Service (NETS) Guna Percepatan Penurunan Angka Kematian Bayi di Surabaya dalam Menyongsong Sustainable Development Goals (SDGs)",
+    "innovator": "RSPAL dr. Ramelan",
+    "province": "Jawa Timur",
+    "city": "Surabaya"
+  },
+  {
+    "category": "SPGDT",
+    "title": "Percepatan Penyelamatan Beda Elevasi Menggunakan Sistem Vertical DWA Portable & Response Pact",
+    "innovator": "PT Makassar Metro Network",
+    "province": "Sulawesi Selatan",
+    "city": "Makassar"
+  },
+  {
+    "category": "SPGDT",
+    "title": "PSC 119 city Cirebon Siap (Sistem Integrasi Mengantar Pasien)",
+    "innovator": "PSC 119 city Cirebon",
+    "province": "Jawa Barat",
+    "city": "Cirebon"
+  },
+  {
+    "category": "SPGDT",
+    "title": "Raja Harum (Respon Cepat Serangan Jantung Untuk Harapan Hidup Meningkat)",
+    "innovator": "RSUD city Mataram",
+    "province": "Nusa Tenggara Barat",
+    "city": "Mataram"
+  },
+  {
+    "category": "SPGDT",
+    "title": "SPEED-DIY (Sistem Penanggulangan Emergency Disaster DIY)",
+    "innovator": "PSC 119 DIY",
+    "province": "DI Yogyakarta",
+    "city": "Yogyakarta"
+  },
+
+  {
+    "category": "TIK",
+    "title": "Klasifikasi Mayo Endoscopic Score untuk Mengevaluasi Ulcerative Colitis",
+    "innovator": "Politeknik Manufaktur Negeri Bangka Belitung",
+    "province": "Bangka Belitung",
+    "city": "Bangka"
+  },
+  {
+    "category": "TIK",
+    "title": "Mobile DAS Application untuk Memprediksi Keterlambatan Kedatangan Pasien Stroke di Instalasi Gawat Darurat (IGD)",
+    "innovator": "Kemenkes Poltekes Malang",
+    "province": "Jawa Timur",
+    "city": "Malang"
+  },
+  {
+    "category": "TIK",
+    "title": "Model Prediksi Berat Badan dengan Prediktor LiLA (Lingkar Lengan Atas) Berbasis Aplikasi Android Kodular",
+    "innovator": "Rumah Sakit Siloam Purwakarta",
+    "province": "Jawa Barat",
+    "city": "Purwakarta"
+  },
+  {
+    "category": "TIK",
+    "title": "Mortality Data System (MDS)",
+    "innovator": "DINKES city Palembang",
+    "province": "Sumatera Selatan",
+    "city": "Palembang"
+  },
+  {
+    "category": "TIK",
+    "title": "Penerapan Artificial Intelligence (AI) sebagai Deteksi Dini Infeksi pada Luka Pasca Operasi Jantung",
+    "innovator": "RS Jantung Jakarta",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Timur"
+  },
+  {
+    "category": "TIK",
+    "title": "Penerapan i-Care JKN sebagai Solusi Interoperabilitas Data Riwayat Medis: Mendukung Diagnosis Tepat dan Pelayanan Cepat bagi Peserta JKN",
+    "innovator": "BPJS Kesehatan",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Pusat"
+  },
+  {
+    "category": "TIK",
+    "title": "SI-MANTRA (Sistem Informasi Manajemen Terpadu Ruang Rawat): Digitalisasi Manrura untuk Akselerasi Mutu Pelayanan Berkelanjutan",
+    "innovator": "RS Dr. Kariadi",
+    "province": "Jawa Tengah",
+    "city": "Semarang"
+  },
+  {
+    "category": "TIK",
+    "title": "Sigap (Sistem Integrasi IoT untuk Pemantauan Chiller Aman dan Presisi)",
+    "innovator": "RS Jantung & Pembuluh Darah Harapan Kita",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Barat"
+  },
+  {
+    "category": "TIK",
+    "title": "Transformasi Digital BPJS Kesehatan: Face Recognition (FRISTA) untuk Keamanan dan Kepuasan Peserta",
+    "innovator": "BPJS Kesehatan",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Pusat"
+  },
+  {
+    "category": "TIK",
+    "title": "Website DOMA (Determinant of Medication Adherence)",
+    "innovator": "RSUD Jati Padang",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Selatan"
+  }
+]
