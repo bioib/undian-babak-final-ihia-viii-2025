@@ -21,12 +21,11 @@ export default function MainCard() {
     (s) => s.increaseSerialNumber
   );
   const category = useCategoryStore((s) => s.category);
-  const { finalists, finalistOrder, addToOrder, removeFromFinalists } =
+  const { finalists, addToOrder, removeFromFinalists } =
     useFinalistOrderStore();
 
   const [isRolling, setIsRolling] = useState(false);
   const [currentTitle, setCurrentTitle] = useState<string | null>(null);
-  const [winner, setWinner] = useState<any>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const lastSelectedIndexRef = useRef<number | null>(null);
 
@@ -41,7 +40,6 @@ export default function MainCard() {
     }
 
     setIsRolling(true);
-    setWinner(null);
 
     // mulai ganti cepat tiap 100ms
     intervalRef.current = setInterval(() => {
@@ -67,7 +65,6 @@ export default function MainCard() {
     const winnerObj = finalists.find((f) => f.title === currentTitle);
     if (!winnerObj) return;
 
-    setWinner(winnerObj);
     addToOrder(winnerObj);
     increaseSerialNumber();
 
