@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import LogoIHIAVIII from '@/../public/logo-ihia-viii.png';
-import ControllerButtons from './ControllerButtons';
 import { Card, CardHeader, CardTitle, CardContent } from './ui/card';
 import {
   useCategoryStore,
@@ -12,19 +11,77 @@ import {
 import { Separator } from './ui/separator';
 import { Badge } from './ui/badge';
 import { Skeleton } from './ui/skeleton';
-import { useEffect } from 'react';
-import { motion, useAnimate } from 'motion/react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { useEffect, useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Button } from './ui/button';
 
 export default function MainCard() {
-  const serialNumber = useSerialNumberStore((state) => state.serialNumber);
-  const category = useCategoryStore((state) => state.category);
-  const finalists = useFinalistOrderStore((state) => state.finalists);
-  const isRolling = useFinalistOrderStore((state) => state.isRolling);
+  const serialNumber = useSerialNumberStore((s) => s.serialNumber);
+  const increaseSerialNumber = useSerialNumberStore(
+    (s) => s.increaseSerialNumber
+  );
+  const category = useCategoryStore((s) => s.category);
+  const { finalists, finalistOrder, addToOrder, removeFromFinalists } =
+    useFinalistOrderStore();
 
-  const [scope, animate] = useAnimate();
+  const [isRolling, setIsRolling] = useState(false);
+  const [currentTitle, setCurrentTitle] = useState<string | null>(null);
+  const [winner, setWinner] = useState<any>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const lastSelectedIndexRef = useRef<number | null>(null);
 
-  useEffect(() => {}, [serialNumber, isRolling]);
+  // 🎬 Mulai undian
+  const handleStart = () => {
+    if (finalists.length === 0 || isRolling) return;
+
+    // 🧹 Hapus finalis sebelumnya hanya saat mulai baru
+    if (lastSelectedIndexRef.current !== null) {
+      removeFromFinalists(lastSelectedIndexRef.current);
+      lastSelectedIndexRef.current = null;
+    }
+
+    setIsRolling(true);
+    setWinner(null);
+
+    // mulai ganti cepat tiap 100ms
+    intervalRef.current = setInterval(() => {
+      const randomIndex = Math.floor(Math.random() * finalists.length);
+      setCurrentTitle(finalists[randomIndex].title);
+    }, 10);
+  };
+
+  // 🛑 Berhenti undian
+  const handleStop = () => {
+    if (!isRolling) return;
+
+    setIsRolling(false);
+
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+
+    if (finalists.length === 0 || !currentTitle) return;
+
+    // Tentukan final winner berdasarkan teks terakhir
+    const winnerObj = finalists.find((f) => f.title === currentTitle);
+    if (!winnerObj) return;
+
+    setWinner(winnerObj);
+    addToOrder(winnerObj);
+    increaseSerialNumber();
+
+    // simpan index supaya nanti bisa dihapus
+    const index = finalists.findIndex((f) => f.title === winnerObj.title);
+    lastSelectedIndexRef.current = index;
+  };
+
+  // 💡 Cleanup interval on unmount
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
 
   return (
     <Card className='h-full'>
@@ -41,61 +98,55 @@ export default function MainCard() {
       <CardContent className='text-center flex flex-col grow gap-6'>
         <h2 className='font-medium h-8'>Nomor Urut {serialNumber}</h2>
 
-        <div className='grow'>
-          {/* Roller container */}
-          <div className='relative overflow-clip overflow-y-visible rounded-md'>
-            <ChevronUp
-              className='absolute -bottom-7 left-1/2 -translate-x-1/2'
-              size={32}
-            />
-            <ChevronDown
-              className='absolute -top-7 left-1/2 -translate-x-1/2'
-              size={32}
-            />
+        <div className='grow flex flex-col justify-center items-center'>
+          {finalists.length < 1 ? (
+            <div className='flex flex-col gap-2 items-center'>
+              <Skeleton className='h-6 w-64 rounded-md' />
+              <Skeleton className='h-6 w-48 rounded-md' />
+            </div>
+          ) : (
+            <AnimatePresence mode='wait'>
+              <motion.h2
+                key={currentTitle || 'idle'}
+                // initial={{ opacity: 0, y: 10 }}
+                // animate={{ opacity: 1, y: 0 }}
+                // exit={{ opacity: 0, y: -10 }}
+                // transition={{ duration: 0.15 }}
+                className='text-3xl md:text-4xl font-bold text-primary text-balance max-w-2xl line-clamp-5'
+              >
+                {currentTitle || '—'}
+              </motion.h2>
+            </AnimatePresence>
+          )}
 
-            {/* Roller items */}
-            <motion.ol
-              ref={scope}
-              className=' flex w-lg gap-2 h-full'
-              style={{ scrollSnapType: 'x mandatory' }}
+          {/* {winner && (
+            <motion.p
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3 }}
+              className='mt-4 text-lg font-medium text-green-600'
             >
-              {finalists.length < 1 && (
-                <div className='flex flex-col w-lg gap-2 items-center justify-center'>
-                  <div className='grow space-y-4'>
-                    <Skeleton className='h-4 w-md rounded-md' />
-                    <Skeleton className='h-4 w-sm rounded-md' />
-                  </div>
-                  <div className='flex gap-2 justify-center'>
-                    <Skeleton className='h-4 w-18 rounded-md' />
-                    <Skeleton className='h-4 w-24 rounded-md' />
-                  </div>
-                </div>
-              )}
-              {finalists &&
-                [...finalists, ...finalists, ...finalists].map(
-                  (finalist, i) => (
-                    <li
-                      key={i}
-                      className='snap-center flex flex-col bg-primary text-background shrink-0 border rounded-md p-3 w-lg'
-                    >
-                      <div className='font-medium w-full flex grow flex-col'>
-                        {finalist.title}
-                        <span className='font-normal text-muted'>
-                          {finalist.innovator}
-                        </span>
-                      </div>
-                      <div className='flex items-center gap-2 justify-center my-2'>
-                        <Badge variant={'secondary'}>{finalist.province}</Badge>
-                        <Badge variant={'secondary'}>{finalist.city}</Badge>
-                      </div>
-                    </li>
-                  )
-                )}
-            </motion.ol>
-          </div>
+              🎉 Pemenang: {winner.title}
+            </motion.p>
+          )} */}
         </div>
 
-        <ControllerButtons animate={animate} scope={scope} />
+        {/* Tombol Mulai & Stop */}
+        <div className='flex justify-center gap-2'>
+          <Button
+            onClick={handleStart}
+            disabled={isRolling || finalists.length === 0}
+          >
+            Mulai
+          </Button>
+          <Button
+            variant='destructive'
+            onClick={handleStop}
+            disabled={!isRolling}
+          >
+            Stop
+          </Button>
+        </div>
       </CardContent>
     </Card>
   );
